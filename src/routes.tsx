@@ -1,4 +1,6 @@
-import SamplePage from './pages/SamplePage';
+import LandingPage from './pages/LandingPage';
+import PrototypePage from './pages/PrototypePage';
+import ProfilesPage from './pages/ProfilesPage';
 import type { ReactNode } from 'react';
 
 export interface RouteConfig {
@@ -6,15 +8,29 @@ export interface RouteConfig {
   path: string;
   element: ReactNode;
   visible?: boolean;
-  /** Accessible without login. Routes without this flag require authentication. Has no effect when RouteGuard is not in use. */
   public?: boolean;
 }
 
 export const routes: RouteConfig[] = [
   {
-    name: 'Sample Page',
+    name: 'Home',
     path: '/',
-    element: <SamplePage />,
+    element: <LandingPage />,
     public: true,
-  }
+    visible: true,
+  },
+  {
+    name: 'Prototype',
+    path: '/prototype',
+    element: <PrototypePage />,
+    public: true,
+    visible: true,
+  },
+  {
+    name: 'Profiles',
+    path: '/profiles',
+    element: <ProfilesPage />,
+    public: true,
+    visible: true,
+  },
 ];
